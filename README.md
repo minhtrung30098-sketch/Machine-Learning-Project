@@ -27,7 +27,7 @@
 | Thành viên | Tài khoản GitHub | Phụ trách chuyên môn chính | Nhiệm vụ xuyên suốt |
 | :--- | :--- | :--- | :--- |
 | **Nguyễn Hoàng Trung** | `@minhtrung30098-sketch` | Xây dựng & tinh chỉnh mô hình tại T0/T1/T2, khung đánh giá (`Macro-F1`, `Precision@10%`), hiệu chỉnh trọng số lớp và phát triển ứng dụng Demo 2 chế độ. | Cả hai thành viên cùng viết báo cáo (15–25 trang PDF), làm slide giữa kỳ & cuối kỳ, cập nhật `README.md`, phân tích lỗi Bước 7 và nắm vững toàn bộ quy trình để vấn đáp. |
-| **Lê Đông Trường** | *(Tài khoản thành viên 2)* | Script dữ liệu, Từ điển đặc trưng & phân nhóm T0/T1/T2, EDA, tiền xử lý (gộp danh mục hiếm, cờ không dự thi), tạo đặc trưng mới, luật học vụ baseline và phân tích lỗi. | *(nt)* |
+| **Lê Đông Trường** | `Haiizzu` | Script dữ liệu, Từ điển đặc trưng & phân nhóm T0/T1/T2, EDA, tiền xử lý (gộp danh mục hiếm, cờ không dự thi), tạo đặc trưng mới, luật học vụ baseline và phân tích lỗi. | Cả hai thành viên cùng viết báo cáo (15–25 trang PDF), làm slide giữa kỳ & cuối kỳ, cập nhật `README.md`, phân tích lỗi Bước 7 và nắm vững toàn bộ quy trình để vấn đáp. |
 
 ---
 
