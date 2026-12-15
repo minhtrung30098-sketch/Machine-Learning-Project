@@ -44,6 +44,7 @@
 - **Dataset dự phòng:** Student Performance (UCI ID 320, 649 mẫu).
 
 ### 3.2. Cấu trúc kho mã nguồn & Hướng dẫn tái lập
+```text
 Machine-Learning-Project/
 ├── README.md                 # Tài liệu tổng quan, từ điển dữ liệu, lộ trình và hướng dẫn chạy
 ├── requirements.txt          # Danh sách thư viện và phiên bản sử dụng
@@ -53,8 +54,8 @@ Machine-Learning-Project/
 ├── src/                      # Mã nguồn module hóa (tiền xử lý, đặc trưng, huấn luyện, đánh giá)
 ├── models/                   # Lưu trữ mô hình đã huấn luyện (.joblib) hoặc link tải
 ├── app/                      # Ứng dụng web cảnh báo sớm (Streamlit)
-└── reports/                  # Đề xuất dự án (Tuần 1), báo cáo PDF cuối kỳ, slide và hình ảnh
-
+└── reports/                  # Đề xuất dự án (Tuần 1), báo cáo PDF cuối kỳ, slide và hình ảnh 
+```
 ## 4. Tiền xử lý dữ liệu *(Để Tuần 2 làm — Mốc 2)*
 - **EDA & Kiểm tra chất lượng:**
   - Dựng bảng ánh xạ mã danh mục sang ý nghĩa thực tế dựa trên tài liệu UCI.
