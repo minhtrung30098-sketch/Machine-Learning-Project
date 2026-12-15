@@ -59,13 +59,13 @@ Machine-Learning-Project/
 ## 4. Tiền xử lý dữ liệu *(Để Tuần 2 làm — Mốc 2)*
 - **EDA & Kiểm tra chất lượng:**
   - Dựng bảng ánh xạ mã danh mục sang ý nghĩa thực tế dựa trên tài liệu UCI.
-  - Phân tích tỷ lệ bỏ học theo ngành (`Course`), học bổng, nợ học phí, tuổi nhập học và số tín chỉ đạt kỳ 1.
+  - Vẽ biểu đồ phân tích tỷ lệ bỏ học theo ngành (`Course`), học bổng, nợ học phí, tuổi nhập học và số tín chỉ đạt kỳ 1.
   - Phân tích riêng nhóm sinh viên có điểm kỳ bằng `0` (xác minh bản chất "không dự thi") và giải thích mốc ghi nhận chưa rõ của `Debtor`, `Tuition fees up to date`.
 - **Chiến lược chia dữ liệu:** Chia phân tầng `20%` Test (khóa kín, chỉ dùng 1 lần ở cuối) và `80%` Train/Validation dùng `5-fold CV` — áp dụng chung một cách chia cho cả 3 thời điểm `T0`, `T1`, `T2`.
 - **Làm sạch & Biến đổi:**
-  - Gộp các danh mục hiếm (`< 30` mẫu) thành nhóm có nghĩa; mã hóa One-Hot cho biến danh mục, chuẩn hóa cho biến số (chỉ `fit` trên tập train của từng fold).
+  - Gộp các danh mục hiếm (`< 30` mẫu) thành nhóm có nghĩa; mã hóa One-Hot cho biến danh mục, chuẩn hóa biến số (chỉ `fit` trên tập train từng fold).
   - Tách điểm `0` cấu trúc thành biến cờ *"không dự thi"* riêng.
-  - Xử lý mất cân bằng lớp `Enrolled` bằng `class_weight` và đối chiếu với khi không xử lý.
+  - Xử lý mất cân bằng lớp `Enrolled` bằng `class_weight` và so sánh với khi không xử lý.
 
 ## 5. Feature Engineering *(Để Tuần 3 làm — Mốc 3)*
 - **Tạo đặc trưng mới:**
@@ -91,11 +91,29 @@ Machine-Learning-Project/
   - Báo cáo `trung bình ± độ lệch chuẩn` qua 5 fold và kết quả cuối trên tập Test.
   - Vẽ đường tăng trưởng `Macro-F1` qua `T0 → T1 → T2` (mốc kỳ vọng của đề: `Macro-F1 ≥ 0,66` tại `T1` và `≥ 0,70` tại `T2`).
 
-## 8. Ứng dụng Demo, Phân tích lỗi & Báo cáo *(Để Tuần 4 & Tuần thi làm — Mốc 4, Mốc 5)*
-- **Ứng dụng Demo (`app/`):**
-  - Hỗ trợ 2 chế độ: nhập hồ sơ 1 sinh viên đơn lẻ hoặc tải file CSV cả lớp.
-  - Chọn thời điểm `T0 / T1 / T2` (biểu mẫu tự động chỉ hiện các trường đã biết ở thời điểm đó) và xuất danh sách ưu tiên tư vấn kèm lý do.
-- **Phân tích lỗi & Khuyến nghị (`reports/`):**
-  - Phân tích ma trận nhầm lẫn: làm rõ lớp `Enrolled` bị nhầm với lớp nào và nguyên nhân.
-  - Phân tích chi tiết **15 sinh viên thực tế bỏ học nhưng mô hình dự đoán tốt nghiệp**.
-  - Thảo luận đạo đức (nguy cơ dán nhãn sinh viên, thiên lệch theo giới tính/hoàn cảnh) và viết **1 trang khuyến nghị gửi Phòng Đào tạo** chốt nên cảnh báo ở thời điểm nào.
+## 8. Hướng dẫn cài đặt *(Tuần 1 — Đã thiết lập, cập nhật thêm ở các tuần sau)*
+```bash
+# 1. Cài đặt các thư viện cần thiết
+pip install -r requirements.txt
+
+# 2. Tải tự động dữ liệu từ UCI về thư mục data/raw/data.csv
+python data/download_data.py
+```
+
+## 9. Hướng dẫn chạy ứng dụng *(Để Tuần 4 làm — Mốc 4)*
+- Phát triển ứng dụng web Demo (`app/`) hỗ trợ **2 chế độ**: nhập hồ sơ 1 sinh viên đơn lẻ hoặc tải file CSV danh sách cả lớp.
+- Cho phép chọn mốc thời điểm `T0 / T1 / T2` (giao diện tự động chỉ hiện các trường đã biết ở thời điểm đó) và xuất danh sách ưu tiên tư vấn kèm lý do.
+- *(Lệnh chạy chi tiết sẽ bổ sung sau khi hoàn thiện giao diện ở Tuần 4).*
+
+## 10. Kết quả và kết luận *(Để Tuần 4 & Tuần thi làm — Mốc 4, Mốc 5)*
+- **Tổng hợp kết quả thực nghiệm:** Bảng so sánh mô hình qua `T0 → T1 → T2` trên tập CV và tập Test.
+- **Phân tích lỗi:** Làm rõ lớp `Enrolled` hay bị nhầm với lớp nào và phân tích chi tiết **15 sinh viên thực tế bỏ học nhưng mô hình dự đoán tốt nghiệp**.
+- **Khuyến nghị & Đạo đức AI:** Viết **1 trang khuyến nghị gửi Phòng Đào tạo** chốt thời điểm cảnh báo tối ưu, đồng thời thảo luận rủi ro dán nhãn sinh viên và thiên lệch theo giới tính/hoàn cảnh.
+
+## 11. Tài liệu tham khảo *(Cập nhật xuyên suốt)*
+- Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). *Predict Students' Dropout and Academic Success* [Dataset]. UCI Machine Learning Repository. DOI: `10.24432/C5MC89` (Giấy phép: CC BY 4.0).
+- *(Bổ sung thêm tài liệu lý thuyết và thư viện sử dụng trong các tuần tiếp theo).*
+
+## 12. Khai báo sử dụng AI *(Cập nhật xuyên suốt)*
+- **Tuần 1:** Nhóm sử dụng công cụ AI hỗ trợ tra cứu tài liệu mô tả dataset UCI ID 697, chuẩn hóa bảng từ điển 36 đặc trưng, phân nhóm thời điểm `T0 / T1 / T2` và rà soát cấu trúc kịch bản tải dữ liệu tự động `data/download_data.py`. Toàn bộ nội dung và mã nguồn đều được thành viên nhóm kiểm tra lại trước khi đưa vào kho lưu trữ.
+- *(Tiếp tục cập nhật chi tiết các công cụ/prompt sử dụng ở Tuần 2, Tuần 3, Tuần 4).*
