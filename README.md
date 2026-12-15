@@ -1,30 +1,100 @@
-# MACHINE LEARNING PROJECT — ĐỀ TÀI ML02
+# DỰ ÁN HỌC MÁY (MACHINE LEARNING) — ĐỀ TÀI ML02
 
-## 1. Giới thiệu đề tài
-- **Mã đề tài:** ML02
-- **Tên đề tài:** Cảnh báo sớm sinh viên có nguy cơ bỏ học theo từng thời điểm (*Multi-stage Early Warning System for Student Dropout*)
-- **Lĩnh vực & Dạng bài toán:** Giáo dục — Phân loại đa lớp 3 lớp (`Dropout`, `Enrolled`, `Graduate`) theo 3 mốc thời gian: **T0** (nhập học), **T1** (sau học kỳ 1) và **T2** (sau học kỳ 2).
-- **Mục tiêu:** Xây dựng hệ thống cảnh báo sớm giúp cố vấn học tập và phòng đào tạo lượng hóa sự đánh đổi giữa thời điểm cảnh báo sớm và độ chính xác, giải thích yếu tố rủi ro cho từng sinh viên và đề xuất danh sách ưu tiên tư vấn theo năng lực hỗ trợ.
+> **Trạng thái hiện tại:** Đang hoàn thiện **Mốc 1 (Tuần 1)** — Khởi tạo kho mã nguồn, tải dữ liệu, lập từ điển 36 đặc trưng, phân nhóm thời điểm T0/T1/T2 và phân công nhóm.
 
-## 2. Thành viên nhóm & Phân công
-- **Thành viên 1:** Nguyễn Hoàng Trung — *Phụ trách: Khung đề xuất bài toán, chiến lược chia dữ liệu, huấn luyện & tinh chỉnh mô hình (T0/T1/T2), đánh giá test & ứng dụng demo.*
-- **Thành viên 2:** Lê Đông Trường — *Phụ trách: Script & từ điển dữ liệu, EDA, tiền xử lý, kỹ thuật đặc trưng (Feature Engineering), baseline luật học vụ & phân tích lỗi.*
+---
 
-## 3. Cấu trúc kho mã nguồn
-```text
+## 1. Giới thiệu đề tài & Mục tiêu
+- **Mã đề tài:** `ML02`
+- **Tên tiếng Việt:** Cảnh báo sớm sinh viên có nguy cơ bỏ học theo từng thời điểm
+- **Tên tiếng Anh:** *Multi-stage Early Warning System for Student Dropout*
+- **Cấp độ & Dạng bài toán:** Vừa (15/35 điểm độ khó) — Phân loại đa lớp 3 trạng thái (`Dropout`, `Enrolled`, `Graduate`).
+- **Bối cảnh thực tế:** Cố vấn học tập quản lý hàng trăm sinh viên nên khó theo dõi thủ công, trong khi nhà trường thường chỉ cảnh báo khi sinh viên đã nợ nhiều tín chỉ. Hệ thống cần dự đoán nguy cơ tại **3 mốc thời gian** để lượng hóa sự đánh đổi giữa **cảnh báo sớm** và **độ chính xác**:
+  - **T0 (Thời điểm nhập học):** Dựa trên hồ sơ tuyển sinh, hoàn cảnh gia đình, tình trạng học phí và chỉ số kinh tế vĩ mô.
+  - **T1 (Sau học kỳ 1):** Bổ sung kết quả đăng ký, dự thi và điểm trung bình học kỳ 1.
+  - **T2 (Sau học kỳ 2):** Bổ sung kết quả đăng ký, dự thi và điểm trung bình học kỳ 2.
+- **Mục tiêu cụ thể:**
+  1. Phân nhóm 36 đặc trưng theo đúng thời điểm có thể biết (`T0`, `T1`, `T2`), loại bỏ nguy cơ rò rỉ thông tin tương lai.
+  2. Xây dựng và so sánh mốc luật học vụ (*"đạt dưới 50% tín chỉ kỳ 1"*) với ít nhất 3 mô hình Học máy tại mỗi thời điểm.
+  3. Đề xuất thời điểm cảnh báo tối ưu và xuất danh sách ưu tiên tư vấn theo năng lực hỗ trợ của cố vấn (`Precision@10%`).
+  4. Giải thích được các yếu tố tác động đến nguy cơ bỏ học cho từng sinh viên.
+- **Phạm vi & Giới hạn:** Dữ liệu thu thập tại một cơ sở giáo dục ở Bồ Đào Nha; mô hình dùng để hỗ trợ tư vấn học tập, **không** dùng để xét tuyển hay kỷ luật sinh viên.
+
+---
+
+## 2. Thành viên nhóm & Phân công công việc (Nhóm 2 người)
+
+| Thành viên | Tài khoản GitHub | Phụ trách chuyên môn chính | Nhiệm vụ xuyên suốt |
+| :--- | :--- | :--- | :--- |
+| **Nguyễn Hoàng Trung** | `@minhtrung30098-sketch` | Xây dựng & tinh chỉnh mô hình tại T0/T1/T2, khung đánh giá (`Macro-F1`, `Precision@10%`), hiệu chỉnh trọng số lớp và phát triển ứng dụng Demo 2 chế độ. | Cả hai thành viên cùng viết báo cáo (15–25 trang PDF), làm slide giữa kỳ & cuối kỳ, cập nhật `README.md`, phân tích lỗi Bước 7 và nắm vững toàn bộ quy trình để vấn đáp. |
+| **Lê Đông Trường** | *(Tài khoản thành viên 2)* | Script dữ liệu, Từ điển đặc trưng & phân nhóm T0/T1/T2, EDA, tiền xử lý (gộp danh mục hiếm, cờ không dự thi), tạo đặc trưng mới, luật học vụ baseline và phân tích lỗi. | *(nt)* |
+
+---
+
+## 3. Dataset, Hướng dẫn chạy & Từ điển 36 đặc trưng (`Tuần 1 — Đã hoàn thành`)
+
+### 3.1. Thông tin bộ dữ liệu
+- **Tên dataset:** Predict Students' Dropout and Academic Success (UCI ID 697)
+- **Nguồn cung cấp:** Realinho, Vieira Martins, Machado, Baptista — Học viện Bách khoa Portalegre, Bồ Đào Nha ([Trang dữ liệu UCI](https://archive.ics.uci.edu/dataset/697/predict+students+dropout+and+academic+success))
+- **DOI & Giấy phép:** `10.24432/C5MC89` | Giấy phép **CC BY 4.0** (trích dẫn nguồn tác giả khi sử dụng).
+- **Quy mô & Phân phối nhãn:** `4.424` sinh viên, `36` đặc trưng đầu vào và `1` biến mục tiêu `Target`:
+  - `Graduate` (Tốt nghiệp): `2.209` sinh viên (`49,9%`)
+  - `Dropout` (Bỏ học): `1.421` sinh viên (`32,1%`)
+  - `Enrolled` (Còn đang học): `794` sinh viên (`17,9%`)
+- **Dataset dự phòng:** Student Performance (UCI ID 320, 649 mẫu).
+
+### 3.2. Cấu trúc kho mã nguồn & Hướng dẫn tái lập
 Machine-Learning-Project/
-├── README.md                 # Tổng quan dự án, lộ trình và hướng dẫn cài đặt/chạy
+├── README.md                 # Tài liệu tổng quan, từ điển dữ liệu, lộ trình và hướng dẫn chạy
 ├── requirements.txt          # Danh sách thư viện và phiên bản sử dụng
-├── data/                     # Script tải tự động, tài liệu nguồn và từ điển dữ liệu (không lưu file CSV lớn)
-│   ├── download_data.py
-│   ├── data_dictionary.md
-│   └── README.md
-├── notebooks/                # Các notebook phân tích và thực nghiệm (Tuần 2 - Tuần 4)
-│   ├── 01_eda.ipynb
-│   ├── 02_features.ipynb
-│   ├── 03_models.ipynb
-│   └── 04_error_analysis.ipynb
+├── data/
+│   └── download_data.py      # Script tải tự động file data.csv từ UCI (không đẩy dữ liệu lên Git)
+├── notebooks/                # Các notebook thực nghiệm (01_eda, 02_features, 03_models, 04_error_analysis)
 ├── src/                      # Mã nguồn module hóa (tiền xử lý, đặc trưng, huấn luyện, đánh giá)
-├── models/                   # Lưu trữ mô hình đã huấn luyện (.joblib) hoặc link tải (Tuần 3 - Tuần 4)
-├── app/                      # Ứng dụng demo cảnh báo sớm hai chế độ (Tuần 4)
-└── reports/                  # Đề xuất dự án, báo cáo PDF, slide thuyết trình, khuyến nghị phòng đào tạo
+├── models/                   # Lưu trữ mô hình đã huấn luyện (.joblib) hoặc link tải
+├── app/                      # Ứng dụng web cảnh báo sớm (Streamlit)
+└── reports/                  # Đề xuất dự án (Tuần 1), báo cáo PDF cuối kỳ, slide và hình ảnh
+
+## 4. Tiền xử lý dữ liệu *(Để Tuần 2 làm — Mốc 2)*
+- **EDA & Kiểm tra chất lượng:**
+  - Dựng bảng ánh xạ mã danh mục sang ý nghĩa thực tế dựa trên tài liệu UCI.
+  - Phân tích tỷ lệ bỏ học theo ngành (`Course`), học bổng, nợ học phí, tuổi nhập học và số tín chỉ đạt kỳ 1.
+  - Phân tích riêng nhóm sinh viên có điểm kỳ bằng `0` (xác minh bản chất "không dự thi") và giải thích mốc ghi nhận chưa rõ của `Debtor`, `Tuition fees up to date`.
+- **Chiến lược chia dữ liệu:** Chia phân tầng `20%` Test (khóa kín, chỉ dùng 1 lần ở cuối) và `80%` Train/Validation dùng `5-fold CV` — áp dụng chung một cách chia cho cả 3 thời điểm `T0`, `T1`, `T2`.
+- **Làm sạch & Biến đổi:**
+  - Gộp các danh mục hiếm (`< 30` mẫu) thành nhóm có nghĩa; mã hóa One-Hot cho biến danh mục, chuẩn hóa cho biến số (chỉ `fit` trên tập train của từng fold).
+  - Tách điểm `0` cấu trúc thành biến cờ *"không dự thi"* riêng.
+  - Xử lý mất cân bằng lớp `Enrolled` bằng `class_weight` và đối chiếu với khi không xử lý.
+
+## 5. Feature Engineering *(Để Tuần 3 làm — Mốc 3)*
+- **Tạo đặc trưng mới:**
+  - Tỷ lệ tín chỉ thi đạt (`approved / enrolled`) của từng học kỳ.
+  - Số lượt đánh giá trung bình trên mỗi học phần (`evaluations / enrolled`).
+  - Chênh lệch điểm trung bình giữa hai học kỳ (dùng tại `T2`).
+- **Kiểm tra rò rỉ tại T0:** Thử nghiệm riêng hiệu năng mô hình `T0` khi **có** và **không có** hai biến `Debtor` và `Tuition fees up to date`.
+- **Đánh giá độ quan trọng:** Tính `Permutation Importance` tại từng mốc `T0 → T1 → T2` và nhận xét yếu tố nào thay đổi vai trò theo thời gian.
+
+## 6. Xây dựng mô hình *(Để Tuần 3 làm — Mốc 3)*
+- **Baseline (Mốc so sánh bắt buộc):**
+  - Tại **T0**: Dự đoán theo lớp đa số (`Majority Class`).
+  - Tại **T1, T2**: Cài đặt luật cảnh báo học vụ *"đạt dưới 50% tín chỉ kỳ 1"*.
+- **Huấn luyện & Tinh chỉnh:**
+  - Thử nghiệm ít nhất 3 mô hình: `Multinomial Logistic Regression`, `Random Forest`, `SVM` hoặc `Gradient Boosting`.
+  - Tinh chỉnh siêu tham số bằng `GridSearchCV` (5-fold) tối ưu theo `Macro-F1` với cùng ngân sách tìm kiếm cho cả 3 thời điểm `T0`, `T1`, `T2`; giải thích lựa chọn mô hình cuối cho từng mốc.
+
+## 7. Đánh giá mô hình *(Để Tuần 4 làm — Mốc 4)*
+- **Chỉ số đánh giá:**
+  - `Macro-F1` (chỉ số chính vì 3 lớp quan trọng ngang nhau) và `Recall` của lớp `Dropout` (mục tiêu nghiệp vụ không bỏ sót sinh viên sắp nghỉ học).
+  - `Precision@10%`: nếu chỉ đủ nguồn lực tư vấn cho `10%` sinh viên rủi ro cao nhất thì trúng bao nhiêu người thực sự bỏ học.
+- **Báo cáo & Mốc kỳ vọng:**
+  - Báo cáo `trung bình ± độ lệch chuẩn` qua 5 fold và kết quả cuối trên tập Test.
+  - Vẽ đường tăng trưởng `Macro-F1` qua `T0 → T1 → T2` (mốc kỳ vọng của đề: `Macro-F1 ≥ 0,66` tại `T1` và `≥ 0,70` tại `T2`).
+
+## 8. Ứng dụng Demo, Phân tích lỗi & Báo cáo *(Để Tuần 4 & Tuần thi làm — Mốc 4, Mốc 5)*
+- **Ứng dụng Demo (`app/`):**
+  - Hỗ trợ 2 chế độ: nhập hồ sơ 1 sinh viên đơn lẻ hoặc tải file CSV cả lớp.
+  - Chọn thời điểm `T0 / T1 / T2` (biểu mẫu tự động chỉ hiện các trường đã biết ở thời điểm đó) và xuất danh sách ưu tiên tư vấn kèm lý do.
+- **Phân tích lỗi & Khuyến nghị (`reports/`):**
+  - Phân tích ma trận nhầm lẫn: làm rõ lớp `Enrolled` bị nhầm với lớp nào và nguyên nhân.
+  - Phân tích chi tiết **15 sinh viên thực tế bỏ học nhưng mô hình dự đoán tốt nghiệp**.
+  - Thảo luận đạo đức (nguy cơ dán nhãn sinh viên, thiên lệch theo giới tính/hoàn cảnh) và viết **1 trang khuyến nghị gửi Phòng Đào tạo** chốt nên cảnh báo ở thời điểm nào.
