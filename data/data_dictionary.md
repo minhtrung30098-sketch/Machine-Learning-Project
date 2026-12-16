@@ -2,7 +2,7 @@
 # Từ điển dữ liệu & Phân nhóm theo thời điểm (ML02)
 
 ## 1. Phân chia thời điểm dự đoán
-- **T0 (Thời điểm nhập học):** Các thông tin nhân khẩu học, hoàn cảnh gia đình, hồ sơ xét tuyển và chỉ số kinh tế vĩ mô tại thời điểm nhập học (21 đặc trưng chắc chắn + 2 biến tài chính cần kiểm chứng).
+- **T0 (Thời điểm nhập học):** Các thông tin nhân khẩu học, hoàn cảnh gia đình, hồ sơ xét tuyển và chỉ số kinh tế vĩ mô tại thời điểm nhập học (22 đặc trưng chắc chắn + 2 biến tài chính cần kiểm chứng).
 - **T1 (Sau học kỳ 1):** Bổ sung 6 đặc trưng kết quả đăng ký, dự thi và điểm trung bình học kỳ 1.
 - **T2 (Sau học kỳ 2):** Bổ sung 6 đặc trưng kết quả đăng ký, dự thi và điểm trung bình học kỳ 2.
 
