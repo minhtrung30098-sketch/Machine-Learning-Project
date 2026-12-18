@@ -1,6 +1,6 @@
 # DỰ ÁN HỌC MÁY (MACHINE LEARNING) — ĐỀ TÀI ML02
 
-> **Trạng thái hiện tại:** Đang hoàn thiện **Mốc 1 (Tuần 1)** — Khởi tạo kho mã nguồn, tải dữ liệu, lập từ điển 36 đặc trưng, phân nhóm thời điểm T0/T1/T2 và phân công nhóm.
+> > **Trạng thái hiện tại:** Đã triển khai Mốc 2 (Tuần 2) — EDA, tiền xử lý, phân nhóm T0/T1/T2, chia dữ liệu và kiểm tra Cross Validation. Đang chuẩn bị cho Mốc 3.
 
 ---
 
@@ -56,16 +56,37 @@ Machine-Learning-Project/
 ├── app/                      # Ứng dụng web cảnh báo sớm (Streamlit)
 └── reports/                  # Đề xuất dự án (Tuần 1), báo cáo PDF cuối kỳ, slide và hình ảnh 
 ```
-## 4. Tiền xử lý dữ liệu *(Để Tuần 2 làm — Mốc 2)*
-- **EDA & Kiểm tra chất lượng:**
-  - Dựng bảng ánh xạ mã danh mục sang ý nghĩa thực tế dựa trên tài liệu UCI.
-  - Vẽ biểu đồ phân tích tỷ lệ bỏ học theo ngành (`Course`), học bổng, nợ học phí, tuổi nhập học và số tín chỉ đạt kỳ 1.
-  - Phân tích riêng nhóm sinh viên có điểm kỳ bằng `0` (xác minh bản chất "không dự thi") và giải thích mốc ghi nhận chưa rõ của `Debtor`, `Tuition fees up to date`.
-- **Chiến lược chia dữ liệu:** Chia phân tầng `20%` Test (khóa kín, chỉ dùng 1 lần ở cuối) và `80%` Train/Validation dùng `5-fold CV` — áp dụng chung một cách chia cho cả 3 thời điểm `T0`, `T1`, `T2`.
-- **Làm sạch & Biến đổi:**
-  - Gộp các danh mục hiếm (`< 30` mẫu) thành nhóm có nghĩa; mã hóa One-Hot cho biến danh mục, chuẩn hóa biến số (chỉ `fit` trên tập train từng fold).
-  - Tách điểm `0` cấu trúc thành biến cờ *"không dự thi"* riêng.
-  - Xử lý mất cân bằng lớp `Enrolled` bằng `class_weight` và so sánh với khi không xử lý.
+
+## 4. Tiền xử lý dữ liệu (Mốc 2 — Tuần 2)
+
+- Hoàn thành EDA trên tập Train và kiểm tra chất lượng dữ liệu.
+- Dataset gồm 4.424 dòng, 37 cột, không có giá trị thiếu hoặc dòng trùng lặp.
+- Xây dựng bảng ánh xạ mã danh mục dựa trên tài liệu UCI.
+- Chia phân tầng 80% Train (3.539 mẫu) và 20% Test (885 mẫu).
+- Sử dụng 5-fold Stratified Cross Validation, random_state=42.
+- Lưu chỉ số chia tập và SHA-256 tại reports/split_indices.npz.
+- Sử dụng chung chỉ số chia tập cho T0, T1 và T2.
+- Cấu hình chính gồm 18, 24 và 30 đặc trưng tương ứng.
+- Cấu hình phân tích độ nhạy gồm 24, 30 và 36 đặc trưng tương ứng.
+- Loại 6 biến chưa rõ thời điểm ghi nhận khỏi cấu hình chính.
+- Xử lý dữ liệu thiếu bằng SimpleImputer.
+- Mã hóa OneHotEncoder, gom nhóm danh mục dưới 30 mẫu.
+- Chuẩn hóa biến số bằng StandardScaler khi cần.
+- Giữ điểm 0 và tạo cờ không có lượt đánh giá.
+- Fit bộ tiền xử lý riêng trên tập huấn luyện từng fold.
+- Kiểm tra tiền xử lý thành công 15/15 lượt trên T0/T1/T2 và 5 fold.
+- Dự kiến so sánh class_weight ở Mốc 3.
+- Chưa huấn luyện mô hình.
+
+### Kết quả Mốc 2
+
+- [Notebook EDA](notebooks/01_eda.ipynb)
+- [Báo cáo Mốc 2](reports/moc2_report.md)
+- [Bảng mã danh mục](reports/category_mapping.csv)
+- [Phân nhóm đặc trưng](reports/feature_timing.csv)
+- [Danh mục hiếm](reports/rare_categories.csv)
+- [Biểu đồ EDA](reports/figures/)
+
 
 ## 5. Feature Engineering *(Để Tuần 3 làm — Mốc 3)*
 - **Tạo đặc trưng mới:**
@@ -100,6 +121,14 @@ pip install -r requirements.txt
 python data/download_data.py
 ```
 
+### Chạy Notebook Mốc 2
+
+1. Mở dự án bằng VS Code.
+2. Chọn môi trường Python .venv.
+3. Mở notebooks/01_eda.ipynb.
+4. Chọn Restart Kernel và Run All.
+5. Kiểm tra kết quả trong thư mục reports/.
+
 ## 9. Hướng dẫn chạy ứng dụng *(Để Tuần 4 làm — Mốc 4)*
 - Phát triển ứng dụng web Demo (`app/`) hỗ trợ **2 chế độ**: nhập hồ sơ 1 sinh viên đơn lẻ hoặc tải file CSV danh sách cả lớp.
 - Cho phép chọn mốc thời điểm `T0 / T1 / T2` (giao diện tự động chỉ hiện các trường đã biết ở thời điểm đó) và xuất danh sách ưu tiên tư vấn kèm lý do.
@@ -116,4 +145,4 @@ python data/download_data.py
 
 ## 12. Khai báo sử dụng AI *(Cập nhật xuyên suốt)*
 - **Tuần 1:** Nhóm sử dụng công cụ AI hỗ trợ tra cứu tài liệu mô tả dataset UCI ID 697, chuẩn hóa bảng từ điển 36 đặc trưng, phân nhóm thời điểm `T0 / T1 / T2` và rà soát cấu trúc kịch bản tải dữ liệu tự động `data/download_data.py`. Toàn bộ nội dung và mã nguồn đều được thành viên nhóm kiểm tra lại trước khi đưa vào kho lưu trữ.
-- *(Tiếp tục cập nhật chi tiết các công cụ/prompt sử dụng ở Tuần 2, Tuần 3, Tuần 4).*
+- **Tuần 2:** Sử dụng ChatGPT hỗ trợ xây dựng EDA, bảng mã danh mục, phân nhóm đặc trưng, tiền xử lý, kiểm tra Cross Validation và cập nhật báo cáo. Nhóm kiểm tra lại mã nguồn và kết quả thực thi trước khi nộp.

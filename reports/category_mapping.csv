@@ -1,0 +1,226 @@
+﻿feature,code,meaning
+Marital status,1,single
+Marital status,2,married
+Marital status,3,widower
+Marital status,4,divorced
+Marital status,5,facto union
+Marital status,6,legally separated
+Application mode,1,1st phase - general contingent
+Application mode,2,Ordinance No. 612/93
+Application mode,5,1st phase - special contingent (Azores Island)
+Application mode,7,Holders of other higher courses
+Application mode,10,Ordinance No.
+Application mode,15,International student (bachelor)
+Application mode,16,1st phase - special contingent (Madeira Island)
+Application mode,17,2nd phase - general contingent
+Application mode,18,3rd phase - general contingent
+Application mode,26,Ordinance No.
+Application mode,27,Ordinance No.
+Application mode,39,Over 23 years old
+Application mode,42,Transfer
+Application mode,43,Change of course
+Application mode,44,Technological specialization diploma holders
+Application mode,51,Change of institution/course
+Application mode,53,Short cycle diploma holders
+Application mode,57,Change of institution/course (International)
+Course,33,Biofuel Production Technologies
+Course,171,Animation and Multimedia Design
+Course,8014,Social Service (evening attendance)
+Course,9003,Agronomy
+Course,9070,Communication Design
+Course,9085,Veterinary Nursing
+Course,9119,Informatics Engineering
+Course,9130,Equinculture
+Course,9147,Management
+Course,9238,Social Service
+Course,9254,Tourism
+Course,9500,Nursing
+Course,9556,Oral Hygiene
+Course,9670,Advertising and Marketing Management
+Course,9773,Journalism and Communication
+Course,9853,Basic Education
+Course,9991,Management (evening attendance)
+Daytime/evening attendance,0,evening
+Daytime/evening attendance,1,daytime
+Previous qualification,1,Secondary education
+Previous qualification,2,Higher education - bachelor's degree
+Previous qualification,3,Higher education - degree
+Previous qualification,4,Higher education - master's
+Previous qualification,5,Higher education - doctorate
+Previous qualification,6,Frequency of higher education
+Previous qualification,9,12th year of schooling - not completed
+Previous qualification,10,11th year of schooling - not completed
+Previous qualification,12,Other - 11th year of schooling
+Previous qualification,14,10th year of schooling
+Previous qualification,15,10th year of schooling - not completed
+Previous qualification,19,Basic education 3rd cycle (9th/10th/11th year) or equiv.
+Previous qualification,38,Basic education 2nd cycle (6th/7th/8th year) or equiv.
+Previous qualification,39,Technological specialization course
+Previous qualification,40,Higher education - degree (1st cycle)
+Previous qualification,42,Professional higher technical course
+Previous qualification,43,Higher education - master (2nd cycle)
+Nacionality,1,Portuguese
+Nacionality,2,German
+Nacionality,6,Spanish
+Nacionality,11,Italian
+Nacionality,13,Dutch
+Nacionality,14,English
+Nacionality,21,Angolan
+Nacionality,22,Cape Verdean
+Nacionality,24,Guinean
+Nacionality,25,Mozambican
+Nacionality,26,Santomean
+Nacionality,32,Turkish
+Nacionality,41,Brazilian
+Nacionality,62,Romanian
+Nacionality,100,Moldova (Republic of)
+Nacionality,101,Mexican
+Nacionality,103,Ukrainian
+Nacionality,105,Russian
+Nacionality,108,Cuban
+Mother's qualification,1,Secondary Education - 12th Year of Schooling or Eq.
+Mother's qualification,2,Higher Education - Bachelor's Degree
+Mother's qualification,3,Higher Education - Degree
+Mother's qualification,4,Higher Education - Master's
+Mother's qualification,5,Higher Education - Doctorate
+Mother's qualification,6,Frequency of Higher Education
+Mother's qualification,9,12th Year of Schooling - Not Completed
+Mother's qualification,10,11th Year of Schooling - Not Completed
+Mother's qualification,11,7th Year (Old)
+Mother's qualification,12,Other - 11th Year of Schooling
+Mother's qualification,14,10th Year of Schooling
+Mother's qualification,18,General commerce course
+Mother's qualification,19,Basic Education 3rd Cycle (9th/10th/11th Year) or Equiv.
+Mother's qualification,22,Technical-professional course
+Mother's qualification,26,7th year of schooling
+Mother's qualification,29,9th Year of Schooling - Not Completed
+Mother's qualification,30,8th year of schooling
+Mother's qualification,34,Unknown
+Mother's qualification,35,Can't read or write
+Mother's qualification,36,Can read without having a 4th year of schooling
+Mother's qualification,37,Basic education 1st cycle (4th/5th year) or equiv.
+Mother's qualification,38,Basic Education 2nd Cycle (6th/7th/8th Year) or Equiv.
+Mother's qualification,39,Technological specialization course
+Mother's qualification,40,Higher education - degree (1st cycle)
+Mother's qualification,41,Specialized higher studies course
+Mother's qualification,42,Professional higher technical course
+Mother's qualification,43,Higher Education - Master (2nd cycle)
+Mother's qualification,44,Higher Education - Doctorate (3rd cycle)
+Father's qualification,1,Secondary Education - 12th Year of Schooling or Eq.
+Father's qualification,2,Higher Education - Bachelor's Degree
+Father's qualification,3,Higher Education - Degree
+Father's qualification,4,Higher Education - Master's
+Father's qualification,5,Higher Education - Doctorate
+Father's qualification,6,Frequency of Higher Education
+Father's qualification,9,12th Year of Schooling - Not Completed
+Father's qualification,10,11th Year of Schooling - Not Completed
+Father's qualification,11,7th Year (Old)
+Father's qualification,12,Other - 11th Year of Schooling
+Father's qualification,14,10th Year of Schooling
+Father's qualification,18,General commerce course
+Father's qualification,19,Basic Education 3rd Cycle (9th/10th/11th Year) or Equiv.
+Father's qualification,20,Complementary High School Course
+Father's qualification,22,Technical-professional course
+Father's qualification,25,Complementary High School Course - not concluded
+Father's qualification,26,7th year of schooling
+Father's qualification,27,2nd cycle of the general high school course
+Father's qualification,29,9th Year of Schooling - Not Completed
+Father's qualification,30,8th year of schooling
+Father's qualification,31,General Course of Administration and Commerce
+Father's qualification,34,Unknown
+Father's qualification,35,Can't read or write
+Father's qualification,36,Can read without having a 4th year of schooling
+Father's qualification,37,Basic education 1st cycle (4th/5th year) or equiv.
+Father's qualification,38,Basic Education 2nd Cycle (6th/7th/8th Year) or Equiv.
+Father's qualification,39,Technological specialization course
+Father's qualification,40,Higher education - degree (1st cycle)
+Father's qualification,41,Specialized higher studies course
+Father's qualification,42,Professional higher technical course
+Father's qualification,43,Higher Education - Master (2nd cycle)
+Father's qualification,44,Higher Education - Doctorate (3rd cycle)
+Mother's occupation,0,Student
+Mother's occupation,1,"Representatives of the Legislative Power and Executive Bodies, Directors, Directors and Executive Managers"
+Mother's occupation,2,Specialists in Intellectual and Scientific Activities
+Mother's occupation,3,Intermediate Level Technicians and Professions
+Mother's occupation,4,Administrative staff
+Mother's occupation,5,"Personal Services, Security and Safety Workers and Sellers"
+Mother's occupation,6,"Farmers and Skilled Workers in Agriculture, Fisheries and Forestry"
+Mother's occupation,7,"Skilled Workers in Industry, Construction and Craftsmen"
+Mother's occupation,8,Installation and Machine Operators and Assembly Workers
+Mother's occupation,9,Unskilled Workers
+Mother's occupation,10,Armed Forces Professions
+Mother's occupation,90,Other Situation
+Mother's occupation,99,(blank)
+Mother's occupation,122,Health professionals
+Mother's occupation,123,teachers
+Mother's occupation,131,Intermediate level science and engineering technicians and professions
+Mother's occupation,132,"Technicians and professionals, of intermediate level of health"
+Mother's occupation,134,"Intermediate level technicians from legal, social, sports, cultural and similar services"
+Mother's occupation,141,"Office workers, secretaries in general and data processing operators"
+Mother's occupation,143,"Data, accounting, statistical, financial services and registry-related operators"
+Mother's occupation,144,Other administrative support staff
+Mother's occupation,151,personal service workers
+Mother's occupation,152,sellers
+Mother's occupation,153,Personal care workers and the like
+Mother's occupation,171,"Skilled construction workers and the like, except electricians"
+Mother's occupation,173,"Skilled workers in printing, precision instrument manufacturing, jewelers, artisans and the like"
+Mother's occupation,175,"Workers in food processing, woodworking, clothing and other industries and crafts"
+Mother's occupation,191,cleaning workers
+Mother's occupation,192,"Unskilled workers in agriculture, animal production, fisheries and forestry"
+Mother's occupation,193,"Unskilled workers in extractive industry, construction, manufacturing and transport"
+Mother's occupation,194,Meal preparation assistants
+Father's occupation,0,Student
+Father's occupation,1,"Representatives of the Legislative Power and Executive Bodies, Directors, Directors and Executive Managers"
+Father's occupation,2,Specialists in Intellectual and Scientific Activities
+Father's occupation,3,Intermediate Level Technicians and Professions
+Father's occupation,4,Administrative staff
+Father's occupation,5,"Personal Services, Security and Safety Workers and Sellers"
+Father's occupation,6,"Farmers and Skilled Workers in Agriculture, Fisheries and Forestry"
+Father's occupation,7,"Skilled Workers in Industry, Construction and Craftsmen"
+Father's occupation,8,Installation and Machine Operators and Assembly Workers
+Father's occupation,9,Unskilled Workers
+Father's occupation,10,Armed Forces Professions
+Father's occupation,90,Other Situation
+Father's occupation,99,(blank)
+Father's occupation,101,Armed Forces Officers
+Father's occupation,102,Armed Forces Sergeants
+Father's occupation,103,Other Armed Forces personnel
+Father's occupation,112,Directors of administrative and commercial services
+Father's occupation,122,Health professionals
+Father's occupation,123,teachers
+Father's occupation,131,Intermediate level science and engineering technicians and professions
+Father's occupation,134,"Intermediate level technicians from legal, social, sports, cultural and similar services"
+Father's occupation,135,Information and communication technology technicians
+Father's occupation,141,"Office workers, secretaries in general and data processing operators"
+Father's occupation,143,"Data, accounting, statistical, financial services and registry-related operators"
+Father's occupation,144,Other administrative support staff
+Father's occupation,151,personal service workers
+Father's occupation,152,sellers
+Father's occupation,153,Personal care workers and the like
+Father's occupation,154,Protection and security services personnel
+Father's occupation,161,Market-oriented farmers and skilled agricultural and animal production workers
+Father's occupation,163,"Farmers, livestock keepers, fishermen, hunters and gatherers, subsistence"
+Father's occupation,171,"Skilled construction workers and the like, except electricians"
+Father's occupation,172,"Skilled workers in metallurgy, metalworking and similar"
+Father's occupation,175,"Workers in food processing, woodworking, clothing and other industries and crafts"
+Father's occupation,181,Fixed plant and machine operators
+Father's occupation,182,assembly workers
+Father's occupation,183,Vehicle drivers and mobile equipment operators
+Father's occupation,192,"Unskilled workers in agriculture, animal production, fisheries and forestry"
+Father's occupation,193,"Unskilled workers in extractive industry, construction, manufacturing and transport"
+Father's occupation,194,Meal preparation assistants
+Father's occupation,195,Street vendors (except food) and street service providers
+Displaced,0,no
+Displaced,1,yes
+Educational special needs,0,no
+Educational special needs,1,yes
+Debtor,0,no
+Debtor,1,yes
+Tuition fees up to date,0,no
+Tuition fees up to date,1,yes
+Gender,0,female
+Gender,1,male
+Scholarship holder,0,no
+Scholarship holder,1,yes
+International,0,no
+International,1,yes

@@ -1,0 +1,37 @@
+feature,T0,T1,T2,note
+Marital status,True,True,True,Theo hồ sơ hoặc học kỳ
+Application mode,True,True,True,Theo hồ sơ hoặc học kỳ
+Application order,True,True,True,Theo hồ sơ hoặc học kỳ
+Course,True,True,True,Theo hồ sơ hoặc học kỳ
+Daytime/evening attendance,True,True,True,Theo hồ sơ hoặc học kỳ
+Previous qualification,True,True,True,Theo hồ sơ hoặc học kỳ
+Previous qualification (grade),True,True,True,Theo hồ sơ hoặc học kỳ
+Nacionality,True,True,True,Theo hồ sơ hoặc học kỳ
+Mother's qualification,True,True,True,Theo hồ sơ hoặc học kỳ
+Father's qualification,True,True,True,Theo hồ sơ hoặc học kỳ
+Mother's occupation,True,True,True,Theo hồ sơ hoặc học kỳ
+Father's occupation,True,True,True,Theo hồ sơ hoặc học kỳ
+Admission grade,True,True,True,Theo hồ sơ hoặc học kỳ
+Displaced,True,True,True,Theo hồ sơ hoặc học kỳ
+Educational special needs,True,True,True,Theo hồ sơ hoặc học kỳ
+Debtor,False,False,False,Chưa rõ thời điểm
+Tuition fees up to date,False,False,False,Chưa rõ thời điểm
+Gender,True,True,True,Theo hồ sơ hoặc học kỳ
+Scholarship holder,False,False,False,Chưa rõ thời điểm
+Age at enrollment,True,True,True,Theo hồ sơ hoặc học kỳ
+International,True,True,True,Theo hồ sơ hoặc học kỳ
+Curricular units 1st sem (credited),False,True,True,Theo hồ sơ hoặc học kỳ
+Curricular units 1st sem (enrolled),False,True,True,Theo hồ sơ hoặc học kỳ
+Curricular units 1st sem (evaluations),False,True,True,Theo hồ sơ hoặc học kỳ
+Curricular units 1st sem (approved),False,True,True,Theo hồ sơ hoặc học kỳ
+Curricular units 1st sem (grade),False,True,True,Theo hồ sơ hoặc học kỳ
+Curricular units 1st sem (without evaluations),False,True,True,Theo hồ sơ hoặc học kỳ
+Curricular units 2nd sem (credited),False,False,True,Theo hồ sơ hoặc học kỳ
+Curricular units 2nd sem (enrolled),False,False,True,Theo hồ sơ hoặc học kỳ
+Curricular units 2nd sem (evaluations),False,False,True,Theo hồ sơ hoặc học kỳ
+Curricular units 2nd sem (approved),False,False,True,Theo hồ sơ hoặc học kỳ
+Curricular units 2nd sem (grade),False,False,True,Theo hồ sơ hoặc học kỳ
+Curricular units 2nd sem (without evaluations),False,False,True,Theo hồ sơ hoặc học kỳ
+Unemployment rate,False,False,False,Chưa rõ thời điểm
+Inflation rate,False,False,False,Chưa rõ thời điểm
+GDP,False,False,False,Chưa rõ thời điểm
