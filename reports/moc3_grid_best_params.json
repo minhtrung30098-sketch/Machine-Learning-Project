@@ -1,0 +1,71 @@
+{
+  "T0__logistic_regression": {
+    "best_params": {
+      "model__C": 0.1,
+      "model__class_weight": "balanced"
+    },
+    "best_cv_macro_f1": 0.5208755364353338
+  },
+  "T0__random_forest": {
+    "best_params": {
+      "model__class_weight": "balanced",
+      "model__max_depth": 16,
+      "model__min_samples_leaf": 5
+    },
+    "best_cv_macro_f1": 0.5282613874717187
+  },
+  "T0__hist_gradient_boosting": {
+    "best_params": {
+      "model__class_weight": "balanced",
+      "model__learning_rate": 0.03,
+      "model__max_depth": 4
+    },
+    "best_cv_macro_f1": 0.5261780113458919
+  },
+  "T1__logistic_regression": {
+    "best_params": {
+      "model__C": 0.1,
+      "model__class_weight": "balanced"
+    },
+    "best_cv_macro_f1": 0.64752749667827
+  },
+  "T1__random_forest": {
+    "best_params": {
+      "model__class_weight": "balanced",
+      "model__max_depth": null,
+      "model__min_samples_leaf": 5
+    },
+    "best_cv_macro_f1": 0.656919806260177
+  },
+  "T1__hist_gradient_boosting": {
+    "best_params": {
+      "model__class_weight": "balanced",
+      "model__learning_rate": 0.08,
+      "model__max_depth": 4
+    },
+    "best_cv_macro_f1": 0.6586227992528104
+  },
+  "T2__logistic_regression": {
+    "best_params": {
+      "model__C": 0.03,
+      "model__class_weight": "balanced"
+    },
+    "best_cv_macro_f1": 0.6904076711752121
+  },
+  "T2__random_forest": {
+    "best_params": {
+      "model__class_weight": "balanced",
+      "model__max_depth": 16,
+      "model__min_samples_leaf": 2
+    },
+    "best_cv_macro_f1": 0.6902152988110997
+  },
+  "T2__hist_gradient_boosting": {
+    "best_params": {
+      "model__class_weight": "balanced",
+      "model__learning_rate": 0.08,
+      "model__max_depth": 4
+    },
+    "best_cv_macro_f1": 0.698047071809927
+  }
+}
