@@ -1,0 +1,141 @@
+{
+  "feature_config": "main",
+  "use_engineered": true,
+  "data_sha256": "a1b1a6531bbb93a5c7fdf0093b47172776652a4ffb12342fb79655c85b74801b",
+  "train_size": 3539,
+  "test_locked_size": 885,
+  "classes": [
+    "Dropout",
+    "Enrolled",
+    "Graduate"
+  ],
+  "raw_features_by_stage": {
+    "T0": [
+      "Marital status",
+      "Application mode",
+      "Application order",
+      "Course",
+      "Daytime/evening attendance",
+      "Previous qualification",
+      "Previous qualification (grade)",
+      "Nacionality",
+      "Mother's qualification",
+      "Father's qualification",
+      "Mother's occupation",
+      "Father's occupation",
+      "Admission grade",
+      "Displaced",
+      "Educational special needs",
+      "Gender",
+      "Age at enrollment",
+      "International"
+    ],
+    "T1": [
+      "Marital status",
+      "Application mode",
+      "Application order",
+      "Course",
+      "Daytime/evening attendance",
+      "Previous qualification",
+      "Previous qualification (grade)",
+      "Nacionality",
+      "Mother's qualification",
+      "Father's qualification",
+      "Mother's occupation",
+      "Father's occupation",
+      "Admission grade",
+      "Displaced",
+      "Educational special needs",
+      "Gender",
+      "Age at enrollment",
+      "International",
+      "Curricular units 1st sem (credited)",
+      "Curricular units 1st sem (enrolled)",
+      "Curricular units 1st sem (evaluations)",
+      "Curricular units 1st sem (approved)",
+      "Curricular units 1st sem (grade)",
+      "Curricular units 1st sem (without evaluations)"
+    ],
+    "T2": [
+      "Marital status",
+      "Application mode",
+      "Application order",
+      "Course",
+      "Daytime/evening attendance",
+      "Previous qualification",
+      "Previous qualification (grade)",
+      "Nacionality",
+      "Mother's qualification",
+      "Father's qualification",
+      "Mother's occupation",
+      "Father's occupation",
+      "Admission grade",
+      "Displaced",
+      "Educational special needs",
+      "Gender",
+      "Age at enrollment",
+      "International",
+      "Curricular units 1st sem (credited)",
+      "Curricular units 1st sem (enrolled)",
+      "Curricular units 1st sem (evaluations)",
+      "Curricular units 1st sem (approved)",
+      "Curricular units 1st sem (grade)",
+      "Curricular units 1st sem (without evaluations)",
+      "Curricular units 2nd sem (credited)",
+      "Curricular units 2nd sem (enrolled)",
+      "Curricular units 2nd sem (evaluations)",
+      "Curricular units 2nd sem (approved)",
+      "Curricular units 2nd sem (grade)",
+      "Curricular units 2nd sem (without evaluations)"
+    ]
+  },
+  "best_models": {
+    "T0": {
+      "model_key": "random_forest",
+      "model_label": "Random Forest",
+      "macro_f1_mean": 0.5282613874717187,
+      "macro_f1_std": 0.02249070026988294,
+      "recall_dropout_mean": 0.56897750985393,
+      "precision_at_10_mean": 0.7267605633802817,
+      "oof_macro_f1": 0.5284024094754604,
+      "best_params": {
+        "model__class_weight": "balanced",
+        "model__max_depth": 16,
+        "model__min_samples_leaf": 5
+      }
+    },
+    "T1": {
+      "model_key": "hist_gradient_boosting",
+      "model_label": "HistGradientBoosting",
+      "macro_f1_mean": 0.6586227992528104,
+      "macro_f1_std": 0.02124778462339154,
+      "recall_dropout_mean": 0.6587294226756318,
+      "precision_at_10_mean": 0.971830985915493,
+      "oof_macro_f1": 0.6586370696379445,
+      "best_params": {
+        "model__class_weight": "balanced",
+        "model__learning_rate": 0.08,
+        "model__max_depth": 4
+      }
+    },
+    "T2": {
+      "model_key": "hist_gradient_boosting",
+      "model_label": "HistGradientBoosting",
+      "macro_f1_mean": 0.698047071809927,
+      "macro_f1_std": 0.020281155075558215,
+      "recall_dropout_mean": 0.7071025581575083,
+      "precision_at_10_mean": 0.971830985915493,
+      "oof_macro_f1": 0.6981020169939388,
+      "best_params": {
+        "model__class_weight": "balanced",
+        "model__learning_rate": 0.08,
+        "model__max_depth": 4
+      }
+    }
+  },
+  "saved_files": {
+    "T0": "models/best_T0.joblib",
+    "T1": "models/best_T1.joblib",
+    "T2": "models/best_T2.joblib"
+  }
+}
