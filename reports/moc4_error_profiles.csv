@@ -1,0 +1,16 @@
+group,n,feature,mean,median
+15 lỗi tự tin cao,15,Age at enrollment,20.533333333333335,19.0
+15 lỗi tự tin cao,15,Admission grade,138.90666666666667,134.6
+15 lỗi tự tin cao,15,Curricular units 1st sem (approved),7.333333333333333,6.0
+15 lỗi tự tin cao,15,Curricular units 1st sem (grade),14.275083692666666,14.4
+15 lỗi tự tin cao,15,1st_pass_rate,0.9904761904761905,1.0
+Tất cả Dropout → Graduate,154,Age at enrollment,23.415584415584416,19.0
+Tất cả Dropout → Graduate,154,Admission grade,131.8707792207792,130.0
+Tất cả Dropout → Graduate,154,Curricular units 1st sem (approved),6.097402597402597,6.0
+Tất cả Dropout → Graduate,154,Curricular units 1st sem (grade),12.263423405259742,12.964375
+Tất cả Dropout → Graduate,154,1st_pass_rate,0.8848183832761756,1.0
+Dropout dự đoán đúng,749,Age at enrollment,27.837116154873165,26.0
+Dropout dự đoán đúng,749,Admission grade,123.82496662216288,122.0
+Dropout dự đoán đúng,749,Curricular units 1st sem (approved),1.3831775700934579,0.0
+Dropout dự đoán đúng,749,Curricular units 1st sem (grade),4.937705472563418,0.0
+Dropout dự đoán đúng,749,1st_pass_rate,0.19907782667344434,0.0
